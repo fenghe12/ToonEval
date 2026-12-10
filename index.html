@@ -6,7 +6,7 @@
   <title>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</title>
   <meta name="description" content="ToonEval: A fine-grained diagnostic benchmark (1,198 curated clips across 63 cartoon styles), CartoonVid-100 companion annotations (>75K clips, ~100h), and CPF-Score for speech-driven cartoon talking-portrait generation.">
   <meta name="keywords" content="ToonEval, CartoonVid-100, CPF-Score, Cartoon Talking Portrait, Video Generation Benchmark, Structured Annotation">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%232a9d8f'/></svg>">
+  <link rel="icon" type="image/png" href="static/images/tooneval_mascot.png">
 
   <!-- External Libraries (same stack as DH-FaceVid-1K) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css">
@@ -34,11 +34,11 @@
       gap: 25px;
       margin-bottom: 1.75rem;
     }
-    .logo-container svg {
-      width: 100px;
-      height: auto;
-      border-radius: 50%;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    .logo-container img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.08));
     }
     .title-text-block {
       text-align: left;
@@ -429,25 +429,7 @@
     <div class="text-center" id="top">
       <div class="title-header">
         <div class="logo-container">
-          <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="ToonEval Logo">
-            <defs>
-              <linearGradient id="toonBgGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1d3557"/>
-                <stop offset="55%" stop-color="#2a9d8f"/>
-                <stop offset="100%" stop-color="#e76f51"/>
-              </linearGradient>
-            </defs>
-            <rect x="8" y="8" width="184" height="184" rx="92" fill="url(#toonBgGrad)"/>
-            <path d="M 55,112 C 55,66 145,66 145,112 C 145,152 126,166 100,166 C 74,166 55,152 55,112 Z" fill="#fff4e6" stroke="#1d3557" stroke-width="5"/>
-            <path d="M 54,98 C 58,56 96,42 122,52 C 144,58 148,84 146,98 C 134,80 112,72 88,76 C 70,79 60,88 54,98 Z" fill="#264653"/>
-            <ellipse cx="83" cy="108" rx="9" ry="12" fill="#1d3557"/>
-            <circle cx="80" cy="103" r="3.2" fill="#ffffff"/>
-            <ellipse cx="117" cy="108" rx="9" ry="12" fill="#1d3557"/>
-            <circle cx="114" cy="103" r="3.2" fill="#ffffff"/>
-            <path d="M 86,134 Q 100,148 114,134" stroke="#e76f51" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <rect x="132" y="132" width="44" height="44" rx="10" fill="#ffffff" stroke="#1d3557" stroke-width="4"/>
-            <path d="M 142,154 L 151,163 L 166,144" stroke="#28a745" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <img src="static/images/tooneval_mascot.png" alt="ToonEval Logo">
         </div>
         <div class="title-text-block">
           <h1>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</h1>
