@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</title>
   <meta name="description" content="ToonEval: A fine-grained diagnostic benchmark (1,198 curated clips across 63 cartoon styles), CartoonVid-100 companion annotations (>75K clips, ~100h), and CPF-Score for speech-driven cartoon talking-portrait generation.">
-  <meta name="keywords" content="ToonEval, CartoonVid-100, CPF-Score, Cartoon Talking Portrait, Video Generation Benchmark, Structured Annotation, Style Fidelity, ICASSP 2027">
+  <meta name="keywords" content="ToonEval, CartoonVid-100, CPF-Score, Cartoon Talking Portrait, Video Generation Benchmark, Structured Annotation">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%232a9d8f'/></svg>">
 
   <!-- External Libraries (same stack as DH-FaceVid-1K) -->
@@ -13,6 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <style>
+    html, body {
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Roboto', sans-serif;
       line-height: 1.7;
@@ -46,7 +49,7 @@
       margin-bottom: 0.25rem;
     }
     .publication-venue {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 500;
       color: #28a745;
       margin-bottom: 0;
@@ -71,11 +74,11 @@
       margin-bottom: 1.75rem;
     }
     .section-subtitle {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 600;
-      color: #495057;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
+      color: #343a40;
+      margin-top: 2.25rem;
+      margin-bottom: 0.85rem;
     }
     .section-text {
       text-align: justify;
@@ -103,7 +106,7 @@
       background-color: #28a745;
       border-color: #28a745;
       padding: 0.75rem 1.6rem;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       line-height: 1.5;
       border-radius: 0.3rem;
       text-decoration: none;
@@ -214,31 +217,89 @@
     .timeline-item.status-future .timeline-dot { border-color: #6c757d; background-color: #fff; color: #6c757d; }
     .timeline-item.status-future .timeline-status { background-color: #f8f9fa; color: #6c757d; }
 
-    /* Figure & Lightbox Gallery Styling */
+    /* Non-deformed High-Resolution Figures & Full-Bleed Zoom Containers */
+    img {
+      height: auto;
+    }
     .figure-img {
-      max-width: 92%;
+      width: 100%;
+      max-width: 100%;
+      height: auto !important;
+      display: block;
+      margin: 0.75rem auto;
+      cursor: zoom-in;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+    .failure-img {
+      width: 100%;
+      max-width: 1080px;
+      height: auto !important;
       display: block;
       margin: 1rem auto;
       cursor: zoom-in;
-      border: 1px solid #e9ecef;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+      background: #fff;
     }
-    .figure-img:hover {
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    .wide-figure-stage {
+      width: 96vw;
+      max-width: 1900px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    .zoom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 8px 14px;
+    }
+    .zoom-toolbar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .zoom-scroll-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      overflow: auto;
+      max-height: 84vh;
+      text-align: center;
+    }
+    .zoom-scroll-frame img {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto !important;
+      margin: 0 auto;
+      cursor: zoom-in;
     }
     .figure-caption {
       font-size: 0.94rem;
       color: #6c757d;
-      max-width: 92%;
-      margin: 0.5rem auto 1.25rem auto;
+      max-width: 1120px;
+      margin: 0.65rem auto 1.4rem auto;
       text-align: center;
     }
 
-    .image-gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 24px;
+    .pipeline-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
       background-color: #f8f9fa;
       padding: 20px;
       border-radius: 8px;
@@ -247,35 +308,29 @@
       background: #fff;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 14px;
+      padding: 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .gallery-card img {
       width: 100%;
-      height: auto;
+      height: auto !important;
       border-radius: 6px;
       cursor: zoom-in;
+      display: block;
     }
     .gallery-card h5 {
       font-weight: 600;
       margin-top: 12px;
       margin-bottom: 6px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
     .gallery-card p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: #555;
       margin-bottom: 0;
     }
 
-    /* Tables & Application Panel */
-    .table-card {
-      background: #fff;
-      border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
+    /* Application Panel */
     .application-panel {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -283,18 +338,6 @@
       padding: 1.5rem;
       margin-top: 1.5rem;
     }
-    .dua-pill {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 12px;
-      background: #e9ecef;
-      color: #334155;
-      margin: 0 6px 6px 0;
-    }
-    .dua-pill-green { background: #d4edda; color: #155724; }
-    .dua-pill-blue { background: #d1ecf1; color: #0c5460; }
 
     .bibtex-box pre {
       background-color: #f8f9fa;
@@ -304,38 +347,68 @@
       word-break: break-word;
     }
 
-    /* Lightbox Overlay */
+    /* Interactive Multi-Scale Lightbox Overlay */
     .lightbox-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.92);
       z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      flex-direction: column;
+      padding: 14px 18px;
     }
     .lightbox-overlay.open {
       display: flex;
     }
-    .lightbox-overlay img {
-      max-width: 96vw;
-      max-height: 90vh;
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      background: rgba(255,255,255,0.04);
       border-radius: 6px;
+      padding: 10px;
+    }
+    .lightbox-stage.fit-mode {
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-stage img {
+      display: block;
       background: #fff;
+      border-radius: 4px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      max-width: none;
+      max-height: none;
+      height: auto !important;
+      margin: auto;
+    }
+    .lightbox-stage.fit-mode img {
+      max-width: 96vw;
+      max-height: 85vh;
+      width: auto;
+      height: auto !important;
     }
     .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 26px;
       color: #fff;
-      font-size: 2rem;
+      font-size: 1.6rem;
       font-weight: 700;
       cursor: pointer;
-      background: none;
+      background: #dc3545;
       border: none;
-      line-height: 1;
+      border-radius: 4px;
+      padding: 2px 12px;
+      line-height: 1.3;
     }
 
     @media (max-width: 768px) {
@@ -343,8 +416,6 @@
       .title-text-block { text-align: center; }
       h1 { font-size: 1.9rem; }
       .publication-venue { font-size: 1.08rem; }
-      .figure-img, .figure-caption { max-width: 100%; }
-      .image-gallery-grid { grid-template-columns: 1fr; }
       .timeline { padding-left: 30px; }
       .timeline-content { padding-left: 20px; }
     }
@@ -380,7 +451,7 @@
         </div>
         <div class="title-text-block">
           <h1>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</h1>
-          <h3 class="publication-venue">Diagnostic Benchmark &amp; Project Page (Images-Only Edition)</h3>
+          <h3 class="publication-venue">Diagnostic Benchmark, Structured Annotations &amp; CPF-Score</h3>
         </div>
       </div>
 
@@ -402,29 +473,45 @@
       <!-- Local-Only Navigation Buttons -->
       <div class="mt-4">
         <a class="btn btn-primary btn-lg m-2" href="#abstract" role="button">Overview</a>
-        <a class="btn btn-secondary btn-lg m-2" href="#gallery" role="button">63-Style Visuals</a>
+        <a class="btn btn-secondary btn-lg m-2" href="#gallery" role="button">Pipelines &amp; Diagnosis</a>
         <a class="btn btn-secondary btn-lg m-2" href="#results" role="button">Statistics</a>
         <a class="btn btn-success btn-lg m-2" href="#download" role="button">Data Application</a>
         <a class="btn btn-dark btn-lg m-2" href="#bibtex" role="button">BibTeX</a>
       </div>
     </div>
 
-    <!-- Release & Copyright Notice Banner -->
+    <!-- Copyright & Access Notice Banner -->
     <div class="my-4" style="background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:1rem 1.5rem; text-align:center;">
-      <strong>Release &amp; Copyright Policy:</strong> This page hosts full-resolution diagnostic figures, 63-style visual examples, CPF-Score workflow diagrams, and dataset application procedures for <strong>ToonEval</strong> and <strong>CartoonVid-100</strong>. <strong>No raw copyrighted videos are redistributed.</strong> Access to structured annotations, source links, timestamps, and preprocessing scripts is granted strictly for non-commercial academic research under <strong>CC BY-NC 4.0</strong> and a signed Data Use Agreement (DUA).
+      <strong>Data Access Policy:</strong> <strong>No raw copyrighted videos are redistributed.</strong> Access to structured annotations, source links, timestamps, and preprocessing scripts for <strong>ToonEval</strong> and <strong>CartoonVid-100</strong> is granted strictly for non-commercial academic research under <strong>CC BY-NC 4.0</strong> and a signed Data Use Agreement (DUA).
     </div>
 
     <!-- 1. Abstract & Overview Section -->
     <div class="my-5" id="abstract">
       <h2 class="section-title">&#128220; Abstract &amp; Overview</h2>
-      <img src="static/images/tooneval_overview.png" class="img-fluid rounded figure-img zoomable" alt="Overview of ToonEval covering 63 fine-grained cartoon styles across 8 broad families and structured Appearance/State annotations">
+
+      <!-- Overview Full-Bleed Zoomable Stage -->
+      <div class="wide-figure-stage">
+        <div class="zoom-toolbar">
+          <span class="zoom-toolbar-title">Overview of ToonEval (63 Cartoon Styles &amp; Structured Ground-Truth Annotations)</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Overview zoom controls">
+            <button type="button" class="btn btn-primary inline-zoom-btn active" data-target="overviewImg" data-scale="100">Fit Width</button>
+            <button type="button" class="btn btn-outline-primary inline-zoom-btn" data-target="overviewImg" data-scale="160">1.6&times; Scroll</button>
+            <button type="button" class="btn btn-outline-primary inline-zoom-btn" data-target="overviewImg" data-scale="260">2.6&times; Detail</button>
+            <button type="button" class="btn btn-dark open-lb-btn" data-target="overviewImg">Fullscreen Zoom</button>
+          </div>
+        </div>
+        <div class="zoom-scroll-frame">
+          <img id="overviewImg" src="static/images/tooneval_overview.png" class="zoomable" alt="Overview of ToonEval covering 63 fine-grained cartoon styles across 8 broad families and structured Appearance/State annotations">
+        </div>
+      </div>
       <p class="figure-caption">
-        Overview of ToonEval (click to zoom). Left: representative samples spanning all 63 fine-grained cartoon styles across 8 broad families. Right: structured Appearance and State JSON annotations together with Style Identity and Clip State prompts.
+        Overview of ToonEval. Left: representative samples spanning all 63 fine-grained cartoon styles across 8 broad families. Right: structured Appearance and State JSON annotations together with Style Identity and Clip State prompts.
       </p>
 
-      <img src="static/images/failure_cases.png" class="img-fluid rounded figure-img zoomable" style="max-width:74%;" alt="Representative cartoon talking-portrait failure cases">
+      <!-- Non-deformed 1:1 square-frame Failure Cases (Case 1..4) -->
+      <img src="static/images/failure_cases.png" class="failure-img zoomable" alt="Representative cartoon talking-portrait failure cases">
       <p class="figure-caption">
-        Representative failure cases observed in existing talking-portrait generators, illustrating (1) humanized facial features, (2) distinctive design loss, (3) global rendering-style shift, and (4) temporal style drift.
+        Representative failure cases observed in talking-portrait generators, illustrating (1) humanized facial features, (2) distinctive design loss, (3) global rendering-style shift, and (4) temporal style drift.
       </p>
 
       <p class="abstract-text section-text mt-4">
@@ -453,13 +540,13 @@
         </p>
         <ul>
           <li>
-            <strong>Publicly Released Assets:</strong> The CPF-Score evaluation codebase, cropping and preprocessing scripts, 63-style taxonomy definition, structured Appearance/State JSON schema, prompt templates, and anonymous sample manifest are released openly for academic verification.
+            <strong>Publicly Released Assets:</strong> The CPF-Score evaluation codebase, two-stage cropping and preprocessing scripts, 63-style taxonomy definition, structured Appearance/State JSON schema, prompt templates, and anonymous sample manifest are released openly.
           </li>
           <li>
             <strong>Controlled-Access Release (No Raw Video Redistribution):</strong> Original copyrighted video clips are <strong>never</strong> redistributed. Sample-level structured annotation JSONs, source-work links, start/end timestamps, fixed crop bounding boxes, and reproduction scripts are distributed exclusively through approved applications.
           </li>
           <li>
-            <strong>Application Eligibility &amp; Signed DUA:</strong> Applicants submit a request from an <strong>official institutional email address</strong> (e.g., university or research lab; requests from free personal email providers such as Gmail or Outlook are declined), stating researcher name, affiliation, supervisor/PI (for students), and intended non-commercial research scope, together with a signed, personal, non-transferable <strong>Data Use Agreement (DUA)</strong> prohibiting mirroring, secondary redistribution, or commercial exploitation.
+            <strong>Application Eligibility &amp; Signed DUA:</strong> Applicants submit a request from an <strong>official institutional email address</strong> (requests from personal email providers such as Gmail or Outlook are declined), stating researcher name, affiliation, supervisor/PI (for students), and intended non-commercial research scope, together with a signed, personal, non-transferable <strong>Data Use Agreement (DUA)</strong> prohibiting mirroring, secondary redistribution, or commercial use.
           </li>
           <li>
             <strong>Copyright Contact &amp; Takedown Channel:</strong> Rights holders may contact <a href="mailto:fenghe021209@gmail.com">fenghe021209@gmail.com</a> at any time; verified takedown notices trigger immediate access revocation and metadata record removal.
@@ -471,7 +558,7 @@
       <div class="application-panel" id="application-form">
         <h4 class="font-weight-bold mb-2">&#128221; Institutional Access Request Generator (Local Draft Helper)</h4>
         <p class="text-muted mb-3">
-          Generate a standardized non-commercial DUA application email locally (no external network submission is performed by this page). Send the completed request from your official institutional email to <strong>fenghe021209@gmail.com</strong>.
+          Generate a standardized non-commercial DUA application email locally. Send the completed request from your official institutional email to <strong>fenghe021209@gmail.com</strong>.
         </p>
         <div class="row">
           <div class="col-md-6">
@@ -513,8 +600,7 @@
     <!-- 3. Open-Source Release Plan -->
     <div class="my-5" id="roadmap">
       <h2 class="section-title">&#128640; Release Roadmap &amp; Access Status</h2>
-      <p class="text-center text-muted">Overview of public code and controlled-access metadata releases under CC BY-NC 4.0.</p>
-      <div class="timeline mt-5">
+      <div class="timeline mt-4">
         <div class="timeline-item status-current">
           <div class="timeline-dot">&#9989;</div>
           <div class="timeline-content">
@@ -526,7 +612,7 @@
           <div class="timeline-dot">&#9989;</div>
           <div class="timeline-content">
             <h3>Phase 2 <span class="timeline-status">Available via DUA</span></h3>
-            <p>ToonEval benchmark package: 1,198 human-verified samples (mean pairwise &kappa; = 0.85), source links, clip timestamps, and fixed crop coordinates.</p>
+            <p>ToonEval benchmark package: 1,198 human-verified samples, source links, clip timestamps, and fixed crop coordinates.</p>
           </div>
         </div>
         <div class="timeline-item status-current">
@@ -540,46 +626,58 @@
           <div class="timeline-dot">&#128260;</div>
           <div class="timeline-content">
             <h3>Phase 4 <span class="timeline-status">Planned</span></h3>
-            <p>Full benchmark leaderboard, pretrained evaluator checkpoints, and extended community tooling.</p>
+            <p>Full benchmark leaderboard, evaluator checkpoints, and extended community tooling.</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 4. High-Resolution Images Gallery (Images Only per User Request) -->
+    <!-- 4. High-Resolution Benchmark Figures -->
     <div class="my-5" id="gallery">
-      <h2 class="section-title">&#128444;&#65039; High-Resolution Visual Showcase (Images Only)</h2>
-      <p class="text-center text-muted">
-        Full high-resolution pipeline diagrams, 63-style examples, and 45 qualitative diagnosis pairs are displayed below (click any figure to enlarge).
-      </p>
+      <h2 class="section-title">&#128444;&#65039; Benchmark Pipelines &amp; Qualitative Results</h2>
 
-      <div class="image-gallery-grid mt-3">
+      <div class="pipeline-stack mt-3">
         <div class="gallery-card">
           <img src="static/images/annotation_pipeline.png" class="zoomable" alt="ToonEval structured annotation pipeline">
-          <h5>Annotation &amp; Verification Pipeline (Fig. 3)</h5>
-          <p>Continuous single-shot speaking clips are quality screened, fixed-cropped (&ge;768&times;768, zero upscaling), annotated in three Qwen3.8-27B passes (Appearance, State, Audit), and independently verified by 3+ human reviewers.</p>
+          <h5>Annotation &amp; Verification Pipeline</h5>
+          <p>Continuous single-shot speaking clips undergo quality screening, fixed main-character cropping (&ge;768&times;768, zero upscaling), three-stage structured annotation (Appearance, State, Model Audit), and independent human verification.</p>
         </div>
         <div class="gallery-card">
           <img src="static/images/cpf_score_pipeline.png" class="zoomable" alt="CPF-Score multi-MLLM pipeline">
-          <h5>CPF-Score Multi-MLLM Scoring &amp; Verdicts (Fig. 5)</h5>
-          <p>Samples up to K=10 temporal positions with global, full-face, eye-and-brow, and nose-and-mouth crops; three MLLM judges (Qwen3.8-27B, Llama 4, Gemma 4) and GPT-5.2 arbitration produce 5-D scores (S, D, C, T, M) and failure verdicts.</p>
+          <h5>CPF-Score Evaluation &amp; Verdict Generation</h5>
+          <p>Evaluates global frames and localized facial crops (full face, eyes/brows, nose/mouth) across S, D, C, T, and M dimensions, producing multi-dimensional scores alongside structured failure verdicts.</p>
         </div>
       </div>
 
-      <h4 class="section-subtitle text-center mt-5">Qualitative Diagnosis Across Styles &amp; Baselines (Enlarged High-Res Fig. 6: 45 Pairs)</h4>
-      <img src="static/images/qualitative_diagnosis_45.jpg" class="img-fluid rounded figure-img zoomable" alt="Enlarged qualitative diagnosis grid of 45 GT-generated pairs across diverse cartoon styles">
+      <h4 class="section-subtitle text-center mt-5">Qualitative Diagnosis Across Styles &amp; Baselines (45 Pairs)</h4>
+
+      <!-- Qualitative Diagnosis Extra-Large Full-Bleed Stage -->
+      <div class="wide-figure-stage">
+        <div class="zoom-toolbar">
+          <span class="zoom-toolbar-title">Qualitative Diagnosis Grid (6400px Native Width &middot; Use Zoom Controls or Click to Inspect)</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Qualitative diagnosis zoom controls">
+            <button type="button" class="btn btn-primary inline-zoom-btn active" data-target="qualImg" data-scale="100">Fit Width</button>
+            <button type="button" class="btn btn-outline-primary inline-zoom-btn" data-target="qualImg" data-scale="180">1.8&times; Enlarge</button>
+            <button type="button" class="btn btn-outline-primary inline-zoom-btn" data-target="qualImg" data-scale="300">3.0&times; Verdict Text</button>
+            <button type="button" class="btn btn-outline-primary inline-zoom-btn" data-target="qualImg" data-scale="450">4.5&times; Face Detail</button>
+            <button type="button" class="btn btn-dark open-lb-btn" data-target="qualImg">Fullscreen Zoom</button>
+          </div>
+        </div>
+        <div class="zoom-scroll-frame">
+          <img id="qualImg" src="static/images/qualitative_diagnosis_45.jpg" class="zoomable" alt="Qualitative diagnosis grid of 45 GT-generated pairs across diverse cartoon styles">
+        </div>
+      </div>
       <p class="figure-caption">
-        Qualitative diagnosis spanning 45 GT&ndash;generated pairs across diverse cartoon styles (Western 2D, Cel-Shaded 3D, Stop-Motion Puppetry, Pixel Web Comedy, Photo Collage, and more). CPF-Score localizes issues such as humanized mouths/teeth, missing distinctive horns/bows, iris color drift, and rendering-style replacement.
+        Qualitative diagnosis spanning 45 GT&ndash;generated pairs across diverse cartoon styles. CPF-Score localizes issues such as humanized mouths/teeth, missing distinctive horns/bows, iris color drift, and rendering-style replacement.
       </p>
     </div>
 
-    <!-- 5. Benchmark Statistics & Manuscript Summary -->
+    <!-- 5. Benchmark Statistics -->
     <div class="my-5" id="results">
       <h2 class="section-title">&#128202; Benchmark Statistics</h2>
-      <p class="section-text">
-        As shown in the distribution charts below, ToonEval spans 63 fine-grained styles across 8 broad families. All videos have a resolution of at least 768&times;768, and approximately 85% have durations of 3&ndash;6 seconds. Since the source animations span different periods and styles, the samples vary widely in audio and video quality while maintaining low temporal brightness variation in most videos.
-      </p>
-      <img src="static/images/benchmark_statistics.png" class="img-fluid rounded figure-img zoomable" alt="ToonEval style distribution and quality statistics">
+      <div class="wide-figure-stage">
+        <img src="static/images/benchmark_statistics.png" class="figure-img zoomable" alt="ToonEval style distribution and quality statistics">
+      </div>
       <p class="figure-caption">
         Distribution of (a) 8 broad families and 63 fine-grained styles, (b) BRISQUE, (c) DOVER, (d) MOSNet, (e) temporal brightness variation, and (f) clip duration across all 1,198 ToonEval samples.
       </p>
@@ -608,24 +706,88 @@
 
   </div>
 
-  <!-- Lightbox Overlay for Enlarged Image Inspection -->
+  <!-- Interactive Multi-Scale Lightbox Overlay -->
   <div class="lightbox-overlay" id="lightbox">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close enlarged view">&times;</button>
-    <img id="lightboxImg" alt="Enlarged figure">
+    <div class="lightbox-bar">
+      <span id="lightboxTitle" class="font-weight-bold small">Figure Preview</span>
+      <div class="d-flex align-items-center" style="gap:8px;">
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-light lb-scale-btn active" data-lbscale="fit">Fit Screen</button>
+          <button type="button" class="btn btn-outline-light lb-scale-btn" data-lbscale="1.5">1.5&times;</button>
+          <button type="button" class="btn btn-outline-light lb-scale-btn" data-lbscale="2.5">2.5&times;</button>
+          <button type="button" class="btn btn-outline-light lb-scale-btn" data-lbscale="4.0">4.0&times;</button>
+        </div>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close enlarged view">&times;</button>
+      </div>
+    </div>
+    <div class="lightbox-stage fit-mode" id="lightboxStage">
+      <img id="lightboxImg" alt="Enlarged figure">
+    </div>
   </div>
 
   <script>
     (function () {
-      // Local Lightbox for Images-Only Inspection
+      // Inline Zoom Controls for Wide Figures
+      document.querySelectorAll('.inline-zoom-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var scale = parseInt(btn.getAttribute('data-scale'), 10);
+          var img = document.getElementById(targetId);
+          if (!img) return;
+          var group = btn.closest('.btn-group');
+          group.querySelectorAll('.inline-zoom-btn').forEach(function (b) {
+            b.classList.remove('btn-primary', 'active');
+            b.classList.add('btn-outline-primary');
+          });
+          btn.classList.remove('btn-outline-primary');
+          btn.classList.add('btn-primary', 'active');
+          img.style.width = scale + '%';
+        });
+      });
+
+      // Multi-Scale Lightbox Viewer
       var overlay = document.getElementById('lightbox');
+      var lbStage = document.getElementById('lightboxStage');
       var lbImg = document.getElementById('lightboxImg');
+      var lbTitle = document.getElementById('lightboxTitle');
       var lbClose = document.getElementById('lightboxClose');
 
+      function applyLightboxScale(mode) {
+        document.querySelectorAll('.lb-scale-btn').forEach(function (b) {
+          var active = b.getAttribute('data-lbscale') === String(mode);
+          b.classList.toggle('btn-light', active);
+          b.classList.toggle('active', active);
+          b.classList.toggle('btn-outline-light', !active);
+        });
+        if (mode === 'fit') {
+          lbStage.classList.add('fit-mode');
+          lbImg.style.width = '';
+        } else {
+          lbStage.classList.remove('fit-mode');
+          lbImg.style.width = (parseFloat(mode) * 100) + '%';
+        }
+      }
+
+      function openLightbox(img) {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || 'Enlarged preview';
+        lbTitle.textContent = img.alt || 'High-Resolution Preview';
+        applyLightboxScale(img.id === 'qualImg' || img.id === 'overviewImg' ? '1.5' : 'fit');
+        overlay.classList.add('open');
+      }
+
       document.querySelectorAll('.zoomable').forEach(function (img) {
-        img.addEventListener('click', function () {
-          lbImg.src = img.src;
-          lbImg.alt = img.alt || 'Enlarged preview';
-          overlay.classList.add('open');
+        img.addEventListener('click', function () { openLightbox(img); });
+      });
+      document.querySelectorAll('.open-lb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var img = document.getElementById(btn.getAttribute('data-target'));
+          if (img) openLightbox(img);
+        });
+      });
+      document.querySelectorAll('.lb-scale-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLightboxScale(btn.getAttribute('data-lbscale'));
         });
       });
 
@@ -635,7 +797,7 @@
       }
       lbClose.addEventListener('click', closeLightbox);
       overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) closeLightbox();
+        if (e.target === overlay || e.target === lbStage) closeLightbox();
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
