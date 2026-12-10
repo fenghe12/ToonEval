@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</title>
+  <meta name="description" content="ToonEval: A fine-grained diagnostic benchmark (1,198 curated clips across 63 cartoon styles), CartoonVid-100 companion annotations (>75K clips, ~100h), and CPF-Score for speech-driven cartoon talking-portrait generation.">
+  <meta name="keywords" content="ToonEval, CartoonVid-100, CPF-Score, Cartoon Talking Portrait, Video Generation Benchmark, Structured Annotation, Style Fidelity, ICASSP 2027">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%232a9d8f'/></svg>">
+
+  <!-- External Libraries (same stack as DH-FaceVid-1K) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.7;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    .container {
+      max-width: 1320px;
+    }
+
+    /* Header & Logo Side-by-Side Styling */
+    .title-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 1.75rem;
+    }
+    .logo-container svg {
+      width: 100px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+    .title-text-block {
+      text-align: left;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 2.35rem;
+      margin-bottom: 0.25rem;
+    }
+    .publication-venue {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #28a745;
+      margin-bottom: 0;
+    }
+    .author-line, .institution-line {
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+    .author-block, .inst-block {
+      display: inline-block;
+      margin: 0 0.45rem;
+    }
+    .inst-block {
+      color: #555;
+    }
+
+    .section-title, .title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #495057;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .section-text {
+      text-align: justify;
+    }
+    .abstract-text {
+      font-style: italic;
+    }
+    .tldr {
+      font-size: 1.05em;
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background-color: #f8f9fa;
+      border-left: 4px solid #007bff;
+    }
+
+    .description {
+      font-size: 1.08rem;
+      color: #6c757d;
+      margin-top: 1rem;
+    }
+    .btn-download-specific {
+      display: inline-block;
+      font-weight: 500;
+      color: #fff;
+      background-color: #28a745;
+      border-color: #28a745;
+      padding: 0.75rem 1.6rem;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      border-radius: 0.3rem;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .btn-download-specific:hover {
+      color: #fff;
+      background-color: #218838;
+      border-color: #1e7e34;
+      text-decoration: none;
+    }
+    .download-alert {
+      background-color: #fff8e1;
+      border: 1px solid #ffecb3;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .download-alert h3 {
+      margin-top: 0;
+      color: #9c7400;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    /* Timeline Styling (matching DH-FaceVid-1K) */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .timeline {
+      position: relative;
+      padding-left: 50px;
+      list-style: none;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 18px;
+      height: 100%;
+      width: 4px;
+      background: #e9ecef;
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 34px;
+      animation: fadeInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.08s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.16s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.24s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.32s; }
+    .timeline-item.status-current::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 4px;
+      height: calc(100% + 34px);
+      background-color: #007bff;
+      z-index: 0;
+    }
+    .timeline-item:first-child.status-current::after { top: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .timeline-content { padding-left: 30px; }
+    .timeline-content h3 {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #343a40;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .timeline-content p { margin: 0; color: #495057; }
+    .timeline-status {
+      font-size: 0.62em;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-left: 12px;
+    }
+    .timeline-item.status-current .timeline-dot { border-color: #007bff; background-color: #007bff; color: white; }
+    .timeline-item.status-current .timeline-status { background-color: #e6f2ff; color: #007bff; }
+    .timeline-item.status-current p { color: #0056b3; font-weight: 500; }
+    .timeline-item.status-future { opacity: 0.82; }
+    .timeline-item.status-future .timeline-dot { border-color: #6c757d; background-color: #fff; color: #6c757d; }
+    .timeline-item.status-future .timeline-status { background-color: #f8f9fa; color: #6c757d; }
+
+    /* Figure & Lightbox Gallery Styling */
+    .figure-img {
+      max-width: 92%;
+      display: block;
+      margin: 1rem auto;
+      cursor: zoom-in;
+      border: 1px solid #e9ecef;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .figure-img:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .figure-caption {
+      font-size: 0.94rem;
+      color: #6c757d;
+      max-width: 92%;
+      margin: 0.5rem auto 1.25rem auto;
+      text-align: center;
+    }
+
+    .image-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .gallery-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .gallery-card h5 {
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+    .gallery-card p {
+      font-size: 0.92rem;
+      color: #555;
+      margin-bottom: 0;
+    }
+
+    /* Tables & Application Panel */
+    .table-card {
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .application-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .dua-pill {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: #e9ecef;
+      color: #334155;
+      margin: 0 6px 6px 0;
+    }
+    .dua-pill-green { background: #d4edda; color: #155724; }
+    .dua-pill-blue { background: #d1ecf1; color: #0c5460; }
+
+    .bibtex-box pre {
+      background-color: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Lightbox Overlay */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-overlay.open {
+      display: flex;
+    }
+    .lightbox-overlay img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 26px;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .title-header { flex-direction: column; gap: 15px; }
+      .title-text-block { text-align: center; }
+      h1 { font-size: 1.9rem; }
+      .publication-venue { font-size: 1.08rem; }
+      .figure-img, .figure-caption { max-width: 100%; }
+      .image-gallery-grid { grid-template-columns: 1fr; }
+      .timeline { padding-left: 30px; }
+      .timeline-content { padding-left: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container my-4">
+
+    <!-- Header -->
+    <div class="text-center" id="top">
+      <div class="title-header">
+        <div class="logo-container">
+          <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="ToonEval Logo">
+            <defs>
+              <linearGradient id="toonBgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d3557"/>
+                <stop offset="55%" stop-color="#2a9d8f"/>
+                <stop offset="100%" stop-color="#e76f51"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="184" height="184" rx="92" fill="url(#toonBgGrad)"/>
+            <path d="M 55,112 C 55,66 145,66 145,112 C 145,152 126,166 100,166 C 74,166 55,152 55,112 Z" fill="#fff4e6" stroke="#1d3557" stroke-width="5"/>
+            <path d="M 54,98 C 58,56 96,42 122,52 C 144,58 148,84 146,98 C 134,80 112,72 88,76 C 70,79 60,88 54,98 Z" fill="#264653"/>
+            <ellipse cx="83" cy="108" rx="9" ry="12" fill="#1d3557"/>
+            <circle cx="80" cy="103" r="3.2" fill="#ffffff"/>
+            <ellipse cx="117" cy="108" rx="9" ry="12" fill="#1d3557"/>
+            <circle cx="114" cy="103" r="3.2" fill="#ffffff"/>
+            <path d="M 86,134 Q 100,148 114,134" stroke="#e76f51" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="132" y="132" width="44" height="44" rx="10" fill="#ffffff" stroke="#1d3557" stroke-width="4"/>
+            <path d="M 142,154 L 151,163 L 166,144" stroke="#28a745" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="title-text-block">
+          <h1>ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits</h1>
+          <h3 class="publication-venue">Diagnostic Benchmark &amp; Project Page (Images-Only Edition)</h3>
+        </div>
+      </div>
+
+      <div class="author-line">
+        <span class="author-block"><a href="#top">He Feng</a><sup>1,*</sup>,</span>
+        <span class="author-block"><a href="#top">Xiangyang Shi</a><sup>1,*</sup>,</span>
+        <span class="author-block"><a href="#top">Yongjia Ma</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="#top">Kun Wang</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="#top">Haoxuan Ge</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="#top">Ran Li</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="#top">Tonghua Su</a><sup>1,&dagger;</sup></span>
+      </div>
+      <div class="institution-line mt-2">
+        <span class="inst-block"><sup>1</sup>Harbin Institute of Technology, Harbin, China</span>
+        <span class="inst-block"><sup>2</sup>Li Auto Inc., Beijing, China</span>
+        <span class="inst-block"><small>(* Equal contribution, &dagger; Corresponding author)</small></span>
+      </div>
+
+      <!-- Local-Only Navigation Buttons -->
+      <div class="mt-4">
+        <a class="btn btn-primary btn-lg m-2" href="#abstract" role="button">Overview</a>
+        <a class="btn btn-secondary btn-lg m-2" href="#gallery" role="button">63-Style Visuals</a>
+        <a class="btn btn-secondary btn-lg m-2" href="#results" role="button">Statistics</a>
+        <a class="btn btn-success btn-lg m-2" href="#download" role="button">Data Application</a>
+        <a class="btn btn-dark btn-lg m-2" href="#bibtex" role="button">BibTeX</a>
+      </div>
+    </div>
+
+    <!-- Release & Copyright Notice Banner -->
+    <div class="my-4" style="background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:1rem 1.5rem; text-align:center;">
+      <strong>Release &amp; Copyright Policy:</strong> This page hosts full-resolution diagnostic figures, 63-style visual examples, CPF-Score workflow diagrams, and dataset application procedures for <strong>ToonEval</strong> and <strong>CartoonVid-100</strong>. <strong>No raw copyrighted videos are redistributed.</strong> Access to structured annotations, source links, timestamps, and preprocessing scripts is granted strictly for non-commercial academic research under <strong>CC BY-NC 4.0</strong> and a signed Data Use Agreement (DUA).
+    </div>
+
+    <!-- 1. Abstract & Overview Section -->
+    <div class="my-5" id="abstract">
+      <h2 class="section-title">&#128220; Abstract &amp; Overview</h2>
+      <img src="static/images/tooneval_overview.png" class="img-fluid rounded figure-img zoomable" alt="Overview of ToonEval covering 63 fine-grained cartoon styles across 8 broad families and structured Appearance/State annotations">
+      <p class="figure-caption">
+        Overview of ToonEval (click to zoom). Left: representative samples spanning all 63 fine-grained cartoon styles across 8 broad families. Right: structured Appearance and State JSON annotations together with Style Identity and Clip State prompts.
+      </p>
+
+      <img src="static/images/failure_cases.png" class="img-fluid rounded figure-img zoomable" style="max-width:74%;" alt="Representative cartoon talking-portrait failure cases">
+      <p class="figure-caption">
+        Representative failure cases observed in existing talking-portrait generators, illustrating (1) humanized facial features, (2) distinctive design loss, (3) global rendering-style shift, and (4) temporal style drift.
+      </p>
+
+      <p class="abstract-text section-text mt-4">
+        Recent talking-portrait generation methods achieve high visual quality and temporal consistency but often alter cartoon character designs and rendering styles. Existing evaluations provide limited support for distinguishing legitimate expression and pose changes from unintended design deviations. We introduce <strong>ToonEval</strong>, a diagnostic benchmark with <strong>1,198</strong> reference clips across <strong>63 fine-grained styles</strong> (organized into <strong>8 broad families</strong>) and human-verified Appearance and State annotations, alongside the <strong>100-hour CartoonVid-100</strong> companion dataset prepared under the same style taxonomy, screening, and annotation workflow. We further propose the <strong>Cartoon Portrait Fidelity Score (CPF-Score)</strong>, which combines these annotations with ground-truth videos and temporal context to assess Rendering-Style Fidelity (S), Character-Design Fidelity (D), Component Configuration and Depiction Fidelity (C), Temporal Stability (T), and Motion Fidelity (M), outputting both dimension-wise scores and localized failure verdicts identifying affected facial components, visual attributes, and observation frames. Evaluations of 19 representative methods expose humanized facial features, distinctive design loss, rendering-style shifts, and temporal style drift, while human-alignment studies show closer agreement with human judgment than comparison metrics.
+      </p>
+
+      <div class="tldr">
+        <strong>TL;DR:</strong> ToonEval pairs 1,198 structured-annotated reference clips across 63 cartoon styles with CPF-Score to localize character-design and style failures, accompanied by the 100-hour CartoonVid-100 companion suite.
+      </div>
+    </div>
+
+    <!-- 2. Download & Data Application Section -->
+    <div class="my-5" id="download">
+      <div class="text-center">
+        <h2 class="title">&#128229; Apply for ToonEval &amp; CartoonVid-100</h2>
+        <a href="#application-form" class="btn-download-specific" id="toggle-apply-btn">Open Application Instructions &amp; DUA Template</a>
+        <div class="description">
+          ToonEval: 1,198 curated clips (63 styles, &ge;768&times;768) &middot; CartoonVid-100: 100 hours &middot; CC BY-NC 4.0 (No Raw Videos Distributed)
+        </div>
+      </div>
+
+      <div class="download-alert mt-4">
+        <h3>&#128293; Licensing, Release Form &amp; Application Policy</h3>
+        <p>
+          To respect third-party film and television copyrights while supporting reproducible research, we adopt a two-tier release policy under <strong>CC BY-NC 4.0</strong> (non-commercial academic research only):
+        </p>
+        <ul>
+          <li>
+            <strong>Publicly Released Assets:</strong> The CPF-Score evaluation codebase, cropping and preprocessing scripts, 63-style taxonomy definition, structured Appearance/State JSON schema, prompt templates, and anonymous sample manifest are released openly for academic verification.
+          </li>
+          <li>
+            <strong>Controlled-Access Release (No Raw Video Redistribution):</strong> Original copyrighted video clips are <strong>never</strong> redistributed. Sample-level structured annotation JSONs, source-work links, start/end timestamps, fixed crop bounding boxes, and reproduction scripts are distributed exclusively through approved applications.
+          </li>
+          <li>
+            <strong>Application Eligibility &amp; Signed DUA:</strong> Applicants submit a request from an <strong>official institutional email address</strong> (e.g., university or research lab; requests from free personal email providers such as Gmail or Outlook are declined), stating researcher name, affiliation, supervisor/PI (for students), and intended non-commercial research scope, together with a signed, personal, non-transferable <strong>Data Use Agreement (DUA)</strong> prohibiting mirroring, secondary redistribution, or commercial exploitation.
+          </li>
+          <li>
+            <strong>Copyright Contact &amp; Takedown Channel:</strong> Rights holders may contact <a href="mailto:fenghe021209@gmail.com">fenghe021209@gmail.com</a> at any time; verified takedown notices trigger immediate access revocation and metadata record removal.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Interactive Local Application Form Helper -->
+      <div class="application-panel" id="application-form">
+        <h4 class="font-weight-bold mb-2">&#128221; Institutional Access Request Generator (Local Draft Helper)</h4>
+        <p class="text-muted mb-3">
+          Generate a standardized non-commercial DUA application email locally (no external network submission is performed by this page). Send the completed request from your official institutional email to <strong>fenghe021209@gmail.com</strong>.
+        </p>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="appName">Full Name &amp; Title</label>
+              <input type="text" class="form-control" id="appName" placeholder="e.g., Dr. Alice Chen, Research Fellow">
+            </div>
+            <div class="form-group">
+              <label for="appInst">Institution / Research Lab</label>
+              <input type="text" class="form-control" id="appInst" placeholder="e.g., Department of Computer Science, XYZ University">
+            </div>
+            <div class="form-group">
+              <label for="appEmail">Official Institutional Email (.edu / lab domain)</label>
+              <input type="email" class="form-control" id="appEmail" placeholder="alice.chen@university.edu">
+            </div>
+            <div class="form-group">
+              <label for="appScope">Requested Resource Package</label>
+              <select class="form-control" id="appScope">
+                <option value="ToonEval Benchmark (1,198 clips annotations, provenance indices, timestamps, scripts)">ToonEval Benchmark Only (1,198 clips metadata &amp; scripts)</option>
+                <option value="ToonEval + CartoonVid-100 Companion Suite (>75K clips provenance indices &amp; annotations)">ToonEval + CartoonVid-100 Full Index Suite</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="appPurpose">Non-Commercial Research Purpose</label>
+              <textarea class="form-control" id="appPurpose" rows="2" placeholder="Briefly describe your academic research objective and agreement to the CC BY-NC 4.0 DUA terms."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" id="buildDraftBtn">Generate Local DUA Request Text</button>
+            <button type="button" class="btn btn-outline-secondary ml-2" id="copyDraftBtn">Copy Request Text</button>
+          </div>
+          <div class="col-md-6">
+            <label for="appOutput">Formatted Application Preview (CC BY-NC 4.0 + Non-Transferable DUA)</label>
+            <textarea class="form-control" id="appOutput" rows="13" readonly style="font-family: monospace; font-size: 0.88rem; background: #fff;"></textarea>
+            <div id="copyNotice" class="text-success small mt-2" style="display:none;">Copied request text to clipboard.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Open-Source Release Plan -->
+    <div class="my-5" id="roadmap">
+      <h2 class="section-title">&#128640; Release Roadmap &amp; Access Status</h2>
+      <p class="text-center text-muted">Overview of public code and controlled-access metadata releases under CC BY-NC 4.0.</p>
+      <div class="timeline mt-5">
+        <div class="timeline-item status-current">
+          <div class="timeline-dot">&#9989;</div>
+          <div class="timeline-content">
+            <h3>Phase 1 <span class="timeline-status">Available</span></h3>
+            <p>Public 63-style taxonomy (8 broad families), Appearance/State JSON schema, prompt templates, CPF-Score multi-MLLM code, and preprocessing scripts.</p>
+          </div>
+        </div>
+        <div class="timeline-item status-current">
+          <div class="timeline-dot">&#9989;</div>
+          <div class="timeline-content">
+            <h3>Phase 2 <span class="timeline-status">Available via DUA</span></h3>
+            <p>ToonEval benchmark package: 1,198 human-verified samples (mean pairwise &kappa; = 0.85), source links, clip timestamps, and fixed crop coordinates.</p>
+          </div>
+        </div>
+        <div class="timeline-item status-current">
+          <div class="timeline-dot">&#9989;</div>
+          <div class="timeline-content">
+            <h3>Phase 3 <span class="timeline-status">Available via DUA</span></h3>
+            <p>CartoonVid-100 companion suite: 100 hours of cartoon talking-head video indices and structured annotations.</p>
+          </div>
+        </div>
+        <div class="timeline-item status-future">
+          <div class="timeline-dot">&#128260;</div>
+          <div class="timeline-content">
+            <h3>Phase 4 <span class="timeline-status">Planned</span></h3>
+            <p>Full benchmark leaderboard, pretrained evaluator checkpoints, and extended community tooling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. High-Resolution Images Gallery (Images Only per User Request) -->
+    <div class="my-5" id="gallery">
+      <h2 class="section-title">&#128444;&#65039; High-Resolution Visual Showcase (Images Only)</h2>
+      <p class="text-center text-muted">
+        Full high-resolution pipeline diagrams, 63-style examples, and 45 qualitative diagnosis pairs are displayed below (click any figure to enlarge).
+      </p>
+
+      <div class="image-gallery-grid mt-3">
+        <div class="gallery-card">
+          <img src="static/images/annotation_pipeline.png" class="zoomable" alt="ToonEval structured annotation pipeline">
+          <h5>Annotation &amp; Verification Pipeline (Fig. 3)</h5>
+          <p>Continuous single-shot speaking clips are quality screened, fixed-cropped (&ge;768&times;768, zero upscaling), annotated in three Qwen3.8-27B passes (Appearance, State, Audit), and independently verified by 3+ human reviewers.</p>
+        </div>
+        <div class="gallery-card">
+          <img src="static/images/cpf_score_pipeline.png" class="zoomable" alt="CPF-Score multi-MLLM pipeline">
+          <h5>CPF-Score Multi-MLLM Scoring &amp; Verdicts (Fig. 5)</h5>
+          <p>Samples up to K=10 temporal positions with global, full-face, eye-and-brow, and nose-and-mouth crops; three MLLM judges (Qwen3.8-27B, Llama 4, Gemma 4) and GPT-5.2 arbitration produce 5-D scores (S, D, C, T, M) and failure verdicts.</p>
+        </div>
+      </div>
+
+      <h4 class="section-subtitle text-center mt-5">Qualitative Diagnosis Across Styles &amp; Baselines (Enlarged High-Res Fig. 6: 45 Pairs)</h4>
+      <img src="static/images/qualitative_diagnosis_45.jpg" class="img-fluid rounded figure-img zoomable" alt="Enlarged qualitative diagnosis grid of 45 GT-generated pairs across diverse cartoon styles">
+      <p class="figure-caption">
+        Qualitative diagnosis spanning 45 GT&ndash;generated pairs across diverse cartoon styles (Western 2D, Cel-Shaded 3D, Stop-Motion Puppetry, Pixel Web Comedy, Photo Collage, and more). CPF-Score localizes issues such as humanized mouths/teeth, missing distinctive horns/bows, iris color drift, and rendering-style replacement.
+      </p>
+    </div>
+
+    <!-- 5. Benchmark Statistics & Manuscript Summary -->
+    <div class="my-5" id="results">
+      <h2 class="section-title">&#128202; Benchmark Statistics</h2>
+      <p class="section-text">
+        As shown in the distribution charts below, ToonEval spans 63 fine-grained styles across 8 broad families. All videos have a resolution of at least 768&times;768, and approximately 85% have durations of 3&ndash;6 seconds. Since the source animations span different periods and styles, the samples vary widely in audio and video quality while maintaining low temporal brightness variation in most videos.
+      </p>
+      <img src="static/images/benchmark_statistics.png" class="img-fluid rounded figure-img zoomable" alt="ToonEval style distribution and quality statistics">
+      <p class="figure-caption">
+        Distribution of (a) 8 broad families and 63 fine-grained styles, (b) BRISQUE, (c) DOVER, (d) MOSNet, (e) temporal brightness variation, and (f) clip duration across all 1,198 ToonEval samples.
+      </p>
+    </div>
+
+    <!-- BibTeX -->
+    <div class="my-5" id="bibtex">
+      <h2 class="section-title">&#128218; BibTeX</h2>
+      <div class="bibtex-box">
+        <pre><code>@inproceedings{feng2027tooneval,
+    title = {ToonEval: A Diagnostic Benchmark for Cartoon Talking Portraits},
+    author = {Feng, He and Shi, Xiangyang and Ma, Yongjia and Wang, Kun and Ge, Haoxuan and Li, Ran and Su, Tonghua},
+    booktitle = {IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP) Submission},
+    year = {2027}
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center my-5">
+      <p>
+        <a href="#top">Back to top</a> &middot;
+        Page layout adapted from the <a href="#top">DH-FaceVid-1K project page style</a>.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Overlay for Enlarged Image Inspection -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close enlarged view">&times;</button>
+    <img id="lightboxImg" alt="Enlarged figure">
+  </div>
+
+  <script>
+    (function () {
+      // Local Lightbox for Images-Only Inspection
+      var overlay = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.zoomable').forEach(function (img) {
+        img.addEventListener('click', function () {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || 'Enlarged preview';
+          overlay.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        lbImg.removeAttribute('src');
+      }
+      lbClose.addEventListener('click', closeLightbox);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Local DUA Application Draft Generator
+      function renderApplicationText() {
+        var name = (document.getElementById('appName').value || '[Your Full Name & Position]').trim();
+        var inst = (document.getElementById('appInst').value || '[Your University / Research Institute]').trim();
+        var email = (document.getElementById('appEmail').value || '[your.name@institution.edu]').trim();
+        var scope = document.getElementById('appScope').value;
+        var purpose = (document.getElementById('appPurpose').value || '[Describe your non-commercial research project]').trim();
+
+        var text = [
+          'To: ToonEval & CartoonVid-100 Maintainers (fenghe021209@gmail.com)',
+          'Subject: Institutional Data Access Request - ' + scope,
+          '',
+          'Dear ToonEval Authors,',
+          '',
+          'I would like to apply for controlled academic access to:',
+          '  Package: ' + scope,
+          '',
+          'Applicant Details:',
+          '  Name & Title: ' + name,
+          '  Institution: ' + inst,
+          '  Institutional Email: ' + email,
+          '',
+          'Research Purpose:',
+          '  ' + purpose,
+          '',
+          'DUA & Copyright Acknowledgments (CC BY-NC 4.0):',
+          '  1. I understand that no raw copyrighted videos are redistributed and only annotations, source links, timestamps, and scripts are provided.',
+          '  2. Use will remain strictly non-commercial and academic.',
+          '  3. I will not mirror, share credentials, or redistribute controlled files to third parties.',
+          '  4. Any verified takedown request notice will be respected immediately.',
+          '',
+          'Sincerely,',
+          name
+        ].join('\n');
+        document.getElementById('appOutput').value = text;
+      }
+
+      document.getElementById('buildDraftBtn').addEventListener('click', renderApplicationText);
+      document.getElementById('copyDraftBtn').addEventListener('click', function () {
+        renderApplicationText();
+        var out = document.getElementById('appOutput');
+        out.select();
+        out.setSelectionRange(0, 99999);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value).catch(function () {});
+        } else {
+          document.execCommand('copy');
+        }
+        var notice = document.getElementById('copyNotice');
+        notice.style.display = 'block';
+        setTimeout(function () { notice.style.display = 'none'; }, 2500);
+      });
+      renderApplicationText();
+    })();
+  </script>
+</body>
+</html>
